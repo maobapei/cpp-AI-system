@@ -36,7 +36,14 @@ uint64_t compute_kv_cache_bytes(uint32_t num_layers, uint32_t num_kv_heads,
                                 uint32_t head_dim, uint32_t seq_len,
                                 uint32_t batch_size, uint8_t bytes_per_elem) {
     // TODO: Your implementation here
-    return 0;
+    return static_cast<uint64_t>
+    (2)
+    * num_layers
+    * num_kv_heads
+    * head_dim
+    * seq_len
+    * batch_size
+    * bytes_per_elem;
 }
 
 int main() {
