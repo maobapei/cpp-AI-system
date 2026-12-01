@@ -34,11 +34,21 @@ Calling output.resize(input.size()) allocates contiguous heap memory once before
 
 void silu_forward(const std::vector<float>& input, std::vector<float>& output) {
     // TODO: Your implementation here
+    output.resize(input.size());
+    for (size_t i = 0; i < input.size(); ++i) {
+        float x = input[i];
+        output[i] = x / (1.0f + std::exp(-x));
+    }
 }
 
 float max_abs_diff(const std::vector<float>& a, const std::vector<float>& b) {
     // TODO: Your implementation here
-    return 0.0f;
+    float max_val = 0.0f;
+    for (size_t i = 0; i < a.size(); ++i) {
+        float diff = std::abs(a[i] - b[i]);
+        max_val = std::max(max_val, diff);
+    }
+    return max_val;
 }
 
 int main() {
