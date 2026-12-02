@@ -31,11 +31,22 @@ Subtracting two const float* pointers (end - start) yields the count of float el
 
 void relu_inplace_ptr(float* data, size_t n) {
     // TODO: Your implementation here
+    if (data == nullptr || n == 0) {
+      return;
+    }
+    for (size_t i = 0; i < n; ++i) {
+      if (*(data + i) < 0.0f) {
+        *(data + i) = 0.0f;
+      }
+    }
 }
 
 size_t byte_distance(const float* start, const float* end) {
     // TODO: Your implementation here
+    if (start == nullptr || end == nullptr || end < start){
     return 0;
+    }
+    return static_cast<size_t>(end - start) * sizeof(float);
 }
 
 int main() {
