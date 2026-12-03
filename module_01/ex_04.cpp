@@ -32,11 +32,19 @@ AddressSanitizer's built-in LeakSanitizer hooks operator new[] and operator dele
 
 float* create_filled_buffer(size_t count, float init_val) {
     // TODO: Your implementation here
+    if (count == 0) 
     return nullptr;
+    float* buf = new float[count];
+    for (size_t i = 0; i < count; ++i) {
+      buf[i] = init_val;
+    }
+    return buf; 
 }
 
 void destroy_buffer(float*& ptr) {
     // TODO: Your implementation here
+    delete[] ptr;
+    ptr = nullptr;
 }
 
 int main() {
