@@ -1,4 +1,4 @@
-# 50 Progressive C++ Exercises for AI Systems & Edge LLM Inference
+# 50 Progressive C++ Problems for AI Systems & Edge LLM Inference
 
 A from-scratch, hands-on C++17/C++20 curriculum designed for AI engineers transitioning into low-level ML infrastructure (`llama.cpp`, `vLLM`, `PyTorch ATen`, `CUDA`, and Edge LLM runtimes).
 
