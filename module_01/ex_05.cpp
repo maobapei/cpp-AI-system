@@ -33,7 +33,14 @@ Sequential reads along row_ptr[0 .. hidden_dim - 1] stream contiguously through 
 bool lookup_embedding(const float* embed_table, size_t vocab_size,
                       size_t hidden_dim, size_t token_id, float* out_vec) {
     // TODO: Your implementation here
-    return false;
+    if (embed_table == nullptr || out_vec == nullptr || token_id >= vocab_size) {
+      return false; }
+    const float* row_ptr = embed_table + token_id * hidden_dim;
+    for (size_t i = 0; i < hidden_dim; i++) {
+      *(out_vec + i) = *(row_ptr + i);
+    }
+    return true;
+    
 }
 
 int main() {
